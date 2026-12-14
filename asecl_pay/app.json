@@ -1,0 +1,31 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1141241,
+    "appName": "ASECL Pay",
+    "appType": "app",
+    "version": { "code": 1, "name": "1.0.0" },
+    "icon": "icon.png",
+    "vender": "Papapol",
+    "description": "ASECL 2A Shift OT & NTD-PHP Calculator"
+  },
+  "permissions": ["device:os.local_storage"],
+  "runtime": {
+    "apiVersion": { "compatible": "3.0.0", "target": "3.0.0", "minVersion": "3.0.0" }
+  },
+  "targets": {
+    "balance2": {
+      "module": {
+        "page": { "pages": ["page/index"] }
+      },
+      "platforms": [
+        { "name": "balance2", "deviceSource": 9568512 },
+        { "name": "balance2", "deviceSource": 9568513 },
+        { "name": "balance2", "deviceSource": 9568515 }
+      ],
+      "designWidth": 480
+    }
+  },
+  "i18n": { "en-US": { "appName": "ASECL Pay" } },
+  "defaultLanguage": "en-US"
+}
