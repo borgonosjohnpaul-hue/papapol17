@@ -1,3 +1,21 @@
+function pyToTagalog(py) {
+  if (!py) return "";
+  let s = String(py).toLowerCase()
+    .replace(/[āáǎà]/g, "a").replace(/[ēéěè]/g, "e").replace(/[īíǐì]/g, "i")
+    .replace(/[ōóǒò]/g, "o").replace(/[ūúǔùǖǘǚǜü]/g, "u");
+  return s.split(/\s+/).map(w => {
+    let t = w
+      .replace(/^zh/, "dy").replace(/^ch/, "ts").replace(/^sh/, "sy")
+      .replace(/^x/, "sy").replace(/^q/, "ts").replace(/^j/, "dy")
+      .replace(/^c/, "ts").replace(/^z/, "dz")
+      .replace(/ian\b/g, "yehn").replace(/iao\b/g, "yaw").replace(/uo\b/g, "wo")
+      .replace(/ui\b/g, "wey").replace(/iu\b/g, "yow").replace(/ou\b/g, "ow")
+      .replace(/ao\b/g, "aw").replace(/ai\b/g, "ay").replace(/ei\b/g, "ey")
+      .replace(/e\b/g, "uh");
+    return t;
+  }).join(" ");
+}
+
 import { setPageBrightTime, resetPageBrightTime, pauseDropWristScreenOff, resetDropWristScreenOff } from "@zos/display";
 import { launchApp } from "@zos/router";
 import { createWidget, deleteWidget, widget, align, prop, text_style, createKeyboard, inputType, deleteKeyboard } from "@zos/ui";
@@ -366,7 +384,7 @@ renderLiveTab() {
     x: 56, y: 142, w: 368, h: 42, radius: 10,
     normal_color: 0x18181b, press_color: 0x27272a,
     color: txt ? 0xffffff : 0x9ca3af, text_size: 18,
-    text: txt || (dir === "zh-en" ? "Tap to type Chinese..." : "Tap to type phrase..."),
+    text: (txt ? (txt.length > 26 ? "..." + txt.slice(-24) : txt) : (dir === "zh-en" ? "Tap to type Chinese..." : "Tap to type phrase...")),
     click_func: () => { this.state.kbTarget = "live"; this.state.kbVisible = true; this.state.cursorPos = txt.length; this.render(); }
   });
 
@@ -492,7 +510,7 @@ triggerLiveTranslate() {
         id: Date.now(),
         en: exact ? exact.en : q,
         zh: res.zh,
-        py: res.py || "",
+        py: res.py || "", tl: res.tl || pyToTagalog(res.py || ""), tl: res.tl || pyToTagalog(res.py || ""),
         tl: res.tl || "(Offline)",
         pinned: false
       };
@@ -521,12 +539,10 @@ triggerLiveTranslate() {
       align_h: align.CENTER_H, align_v: align.CENTER_V, text: item.zh || ''
     })
     this.addW(widget.TEXT, {
-      x: 36, y: 266, w: 408, h: 42, color: 0x38bdf8, text_size: 24, align_h: align.CENTER_H, text: item.tl || ''
+      x: 36, y: 266, w: 408, h: 42, color: 0x38bdf8, text_size: 24, align_h: align.CENTER_H, text: item.py || item.tl || ''
     })
     this.addW(widget.TEXT, {
-      x: 36, y: 316, w: 408, h: 56, color: 0x4ade80, text_size: 26, align_h: align.CENTER_H,
-      text: item.tl ? `Say: ${item.tl}` : ''
-    })
+      x: 36, y: 316, w: 408, h: 56, color: 0x4ade80, text_size: 26, align_h: align.CENTER_H, text: 'Say: ' + pyToTagalog(item.py || item.tl || '') })
     this.addW(widget.BUTTON, {
       x: 150, y: 395, w: 180, h: 48, radius: 24,
       normal_color: 0x0284c7, press_color: 0x0369a1, color: 0xffffff, text_size: 22, text: 'Back',
