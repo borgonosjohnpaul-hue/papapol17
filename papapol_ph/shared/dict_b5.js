@@ -106,7 +106,7 @@ export const DICT_B5 = [
   ["sit", "坐下", "zuoxia", "dzwo sya", "verbs"],
   ["stand", "站起來", "zhanqilai", "dzan chi lay", "verbs"],
   ["walk", "走路", "zoulu", "dzow lu", "verbs"],
-  ["run", "跑步", "paobu", "paw bu", "verbs"],
+  ["run", "運轉", "yùnzhuǎn", "yoon jwan", "verbs"],
   ["jump", "跳", "tiao", "tyaw", "verbs"],
   ["climb", "爬", "pa", "pa", "verbs"],
   ["bend", "彎腰", "wanyao", "wan yaw", "verbs"],
